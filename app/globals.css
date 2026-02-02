@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --nwn-gold: #D4AF37;
+  --nwn-gold-light: #E8C547;
+  --nwn-navy: #1A365D;
+  --nwn-navy-light: #2D4A7C;
+  --nwn-cream: #FDF8E8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(135deg, var(--nwn-navy) 0%, var(--nwn-navy-light) 100%);
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--nwn-navy);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--nwn-gold);
+  border-radius: 4px;
+}
+
+/* Form inputs */
+input, select, textarea {
+  transition: all 0.2s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.3);
+}
+
+/* Upload zone styling */
+.upload-zone {
+  border: 2px dashed var(--nwn-gold);
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.05) 0%, rgba(212, 175, 55, 0.1) 100%);
+  transition: all 0.3s ease;
+}
+
+.upload-zone:hover,
+.upload-zone.drag-over {
+  border-color: var(--nwn-gold-light);
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.2) 100%);
+  transform: scale(1.01);
+}
+
+/* Button hover effects */
+.btn-primary {
+  background: linear-gradient(135deg, var(--nwn-gold) 0%, var(--nwn-gold-light) 100%);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Loading shimmer effect */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--nwn-navy) 0%,
+    var(--nwn-navy-light) 50%,
+    var(--nwn-navy) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Card styling */
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+/* Step number styling */
+.step-number {
+  background: linear-gradient(135deg, var(--nwn-gold) 0%, var(--nwn-gold-light) 100%);
+  color: var(--nwn-navy);
+  font-weight: 700;
+}
+
+/* Progress bar */
+.progress-bar {
+  background: linear-gradient(90deg, var(--nwn-gold) 0%, var(--nwn-gold-light) 100%);
+  transition: width 0.5s ease;
+}
+
+/* File preview thumbnails */
+.thumbnail {
+  border: 2px solid var(--nwn-gold);
+  transition: all 0.2s ease;
+}
+
+.thumbnail:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+/* Success animation */
+@keyframes success-pop {
+  0% { transform: scale(0.8); opacity: 0; }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.success-icon {
+  animation: success-pop 0.5s ease-out;
+}
+
+/* Report preview styling */
+.report-preview {
+  font-family: Georgia, serif;
+  line-height: 1.8;
+}
+
+.report-preview h1 {
+  color: var(--nwn-navy);
+  border-bottom: 3px solid var(--nwn-gold);
+}
+
+.report-preview h2 {
+  color: var(--nwn-navy-light);
+}
